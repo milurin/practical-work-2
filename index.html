@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloom College Registration</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <div class="container mt-5">
+    <div class="registration-box p-4 rounded shadow-sm bg-white mx-auto">
+      <h2 class="text-center mb-2">BLOOM COLLEGE</h2>
+      <p class="text-center text-muted mb-4">Student Registration Form</p>
+
+      <form id="registerForm">
+
+        <!-- Image Preview -->
+        <div class="text-center mb-4">
+  <div class="image-box mx-auto mb-2" id="imageBox">
+    <img id="previewImg" alt="Student Photo" class="preview-img">
+  </div>
+  <div>
+    <input type="file" id="photo" class="form-control w-50 mx-auto" accept="image/*" onchange="showImagePreview(event)">
+    <small class="text-muted d-block mt-1">(less than 5MB)</small>
+  </div>
+</div>
+
+        <!-- Student Info -->
+        <div class="mb-3">
+          <label class="form-label">Student Name</label>
+          <input type="text" id="studentName" class="form-control" onchange="makeUppercase(this)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Father's Name</label>
+          <input type="text" id="fatherName" class="form-control" onchange="makeUppercase(this)">
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Mother's Name</label>
+          <input type="text" id="motherName" class="form-control" onchange="makeUppercase(this)">
+        </div>
+
+        <!-- Gender -->
+        <div class="mb-3">
+          <label class="form-label d-block">Gender</label>
+          <div class="form-check form-check-inline">
+            <input type="radio" name="gender" id="male" value="Male" class="form-check-input">
+            <label for="male" class="form-check-label">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input type="radio" name="gender" id="female" value="Female" class="form-check-input">
+            <label for="female" class="form-check-label">Female</label>
+          </div>
+        </div>
+
+        <!-- Other Details -->
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Date of Birth</label>
+            <input type="date" id="dob" class="form-control">
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" id="email" class="form-control" placeholder="example@email.com"
+                   onfocus="highlightInput(this)" onblur="removeHighlight(this)">
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Level</label>
+            <select id="level" class="form-select">
+              <option>Diploma</option>
+              <option>Degree</option>
+              <option>PhD</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label class="form-label">Department</label>
+            <select id="department" class="form-select">
+              <option>Computer Engineering</option>
+              <option>Electrical Engineering</option>
+              <option>Mechanical Engineering</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Phone Number</label>
+          <input type="tel" id="phone" class="form-control" placeholder="012-3456789">
+        </div>
+
+        <hr>
+        <h5 class="text-center text-muted mb-3">Address</h5>
+
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label class="form-label">State</label>
+            <input type="text" id="state" class="form-control">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">City</label>
+            <input type="text" id="city"
+            class="form-control">
+          </div>
+          <div class="col-md-4 mb-3">
+            <label class="form-label">Postcode</label>
+            <input type="text" id="postcode" class="form-control">
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="text-center">
+          <button type="button" class="btn btn-dark me-2" data-bs-toggle="modal" data-bs-target="#savedModal" onclick="handleSubmit()">Register</button>
+          <button type="reset" class="btn btn-outline-secondary">Reset</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal fade" id="savedModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Success</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body text-center">
+          <p>Your details have been saved!</p>
+        </div>
+        <div class="modal-footer border-0 justify-content-center">
+          <button type="button" class="btn btn-success px-4" data-bs-dismiss="modal">OK</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Script -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript -->
+  <script>
+    // Make name uppercase
+    function makeUppercase(el) {
+      el.value = el.value.toUpperCase();
+    }
+
+    // Email field highlight
+    function highlightInput(el) {
+      el.style.backgroundColor = "#eef7ff";
+    }
+    function removeHighlight(el) {
+      el.style.backgroundColor = "#fff";
+    }
+
+   //(onFocus for email)
+    document.getElementById('email').addEventListener('focus', function() {
+      document.getElementById('emailHelper').style.display = 'block';
+    });
+
+    //(onBlur for email)
+    document.getElementById('email').addEventListener('blur', function() {
+      document.getElementById('emailHelper').style.display = 'none';
+    });
+
+    // Preview uploaded image
+    function showImagePreview(event) {
+      const img = document.getElementById("previewImg");
+      const file = event.target.files[0];
+      if (file) {
+        if (file.size < 5 * 1024 * 1024) {
+          img.src = URL.createObjectURL(file);
+        } else {
+          alert("File must be smaller than 5MB.");
+          event.target.value = "";
+        }
+      }
+    }
+
+    // Submit handler
+    function handleSubmit() {
+      console.log("Form submitted successfully!");
+    }
+  </script>
+</body>
+</html>
